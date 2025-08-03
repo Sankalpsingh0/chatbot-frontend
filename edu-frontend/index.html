@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edu Consultancy</title>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Bootstrap (Optional but useful for responsiveness) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome for chatbot icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">EduConsult</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section">
+    <div class="overlay">
+      <h1>Welcome to EduConsult</h1>
+      <p>Your trusted guide for overseas education</p>
+      <a href="#contact" class="btn btn-primary">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container text-center">
+      <h2>About Us</h2>
+      <p>We help students find the right path for international studies. Our experienced team offers career counseling, admission support, and visa guidance.</p>
+    </div>
+  </section>
+
+  <!-- Courses/Services Section -->
+  <section id="courses" class="services-section">
+    <div class="container text-center">
+      <h2>Our Courses</h2>
+      <div class="row justify-content-center mt-4">
+        <div class="col-md-3 card p-3 m-2">
+          <h4>IELTS Coaching</h4>
+          <p>Intensive preparation for high band scores.</p>
+        </div>
+        <div class="col-md-3 card p-3 m-2">
+          <h4>Study Abroad Consulting</h4>
+          <p>End-to-end help with university applications.</p>
+        </div>
+        <div class="col-md-3 card p-3 m-2">
+          <h4>Visa Assistance</h4>
+          <p>Expert help with student visa processing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="form-section">
+    <div class="container text-center">
+      <h2>Contact Us</h2>
+      <form id="contactForm" class="mt-4">
+        <input type="text" id="name" placeholder="Full Name" required class="form-control mb-3" />
+        <input type="email" id="email" placeholder="Email Address" required class="form-control mb-3" />
+        <textarea id="message" rows="4" placeholder="Your Message" required class="form-control mb-3"></textarea>
+        <button type="submit" class="btn btn-success">Send</button>
+      </form>
+      <p id="response" class="mt-2 text-success"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center p-3 bg-dark text-white">
+    <p>&copy; 2025 EduConsult. All rights reserved.</p>
+  </footer>
+
+  <!-- Chatbot Button -->
+  <div class="chatbot-button" onclick="toggleChatbot()" title="Chat with StudyBot">
+    <i class="fas fa-robot"></i>
+  </div>
+
+  <!-- Chatbot Box -->
+  <div class="chatbot-container" id="chatbot">
+    <div class="chatbot-header" onmousedown="dragElement(this.parentElement)">
+      <span>StudyBot</span>
+      <span class="chatbot-close" onclick="toggleChatbot()">&times;</span>
+    </div>
+    <div class="chatbot-body" id="chatbot-body">
+      <div class="chat-message bot">Hi! How can I help you?</div>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="user-input" placeholder="Type your message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
